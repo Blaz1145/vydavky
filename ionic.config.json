@@ -1,0 +1,7 @@
+{
+  "name": "vydavky",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
