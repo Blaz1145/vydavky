@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'vydavky',
-  webDir: 'www'
+  appId: 'cz.utb.fai.vydavky',
+  appName: 'Výdavky',
+  webDir: 'www',
 };
 
 export default config;
