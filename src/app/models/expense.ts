@@ -1,4 +1,4 @@
-export type Category = 'food' | 'transport' | 'housing' | 'fun' | 'health' | 'other';
+export type Category = 'food' | 'transport' | 'housing' | 'fun' | 'health' | 'other'; /* Union pre vyber typu vydavku */
 
 export interface Expense {
   /* Tvar jedneho vydavku */

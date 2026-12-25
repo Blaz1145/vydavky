@@ -31,7 +31,7 @@ import { CATEGORIES, CATEGORY_LABELS } from '../../models/expense';
   ],
 })
 export class ExpenseFormComponent {
-  readonly saved = output<Expense>();
+  readonly saved = output<Expense>(); /* Vystup komponenty ktora posiela udalost rodicovi */
 
   readonly categories = CATEGORIES;
   readonly labels = CATEGORY_LABELS;
@@ -51,6 +51,7 @@ export class ExpenseFormComponent {
     }
 
     this.saved.emit({
+      /* Vytvori novy objekt vydavku */
       id: crypto.randomUUID(),
       title: this.title.trim(),
       amount: Math.round(Number(this.amount) * 100) / 100,
@@ -64,6 +65,7 @@ export class ExpenseFormComponent {
 }
 
 function todayIso(): string {
+  /*funkcia pre datum a cas */
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
