@@ -1,17 +1,19 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>Výdavky</ion-title>
-  </ion-toolbar>
-</ion-header>
+<div class="ion-padding">
+  <app-expense-form (saved)="onSaved($event)"></app-expense-form>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Výdavky</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div class="ion-padding">
-    <p>Tu bude zoznam výdavkov a formulár na pridanie nového.</p>
-  </div>
-</ion-content>
+  @if (expenses.length > 0) {
+  <ion-list>
+    @for (expense of expenses; track expense.id) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ expense.title }}</h2>
+        <p>{{ labels[expense.category] }} · {{ expense.date | date: 'd. M. y' }}</p>
+      </ion-label>
+      <ion-note slot="end">{{ expense.amount }} €</ion-note>
+    </ion-item>
+    }
+  </ion-list>
+  } @else {
+  <p class="empty-state">Zatiaľ nemáš žiadny výdavok.</p>
+  }
+</div>

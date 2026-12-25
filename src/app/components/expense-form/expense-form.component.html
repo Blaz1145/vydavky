@@ -1,0 +1,39 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Nový výdavok</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <div class="expense-form">
+      <ion-input
+        label="Názov"
+        label-placement="stacked"
+        fill="outline"
+        placeholder="Napríklad nákup potravín"
+        [(ngModel)]="title"
+      ></ion-input>
+
+      <ion-input
+        label="Suma (€)"
+        label-placement="stacked"
+        fill="outline"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="0.01"
+        placeholder="0"
+        [(ngModel)]="amount"
+      ></ion-input>
+
+      <ion-select label="Kategória" label-placement="stacked" fill="outline" [(ngModel)]="category">
+        @for (option of categories; track option) {
+          <ion-select-option [value]="option">{{ labels[option] }}</ion-select-option>
+        }
+      </ion-select>
+
+      <ion-input label="Dátum" label-placement="stacked" fill="outline" type="date" [(ngModel)]="date"></ion-input>
+
+      <ion-button expand="block" [disabled]="!isValid()" (click)="save()">Pridať výdavok</ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>
