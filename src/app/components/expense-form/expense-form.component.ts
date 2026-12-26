@@ -13,6 +13,7 @@ import {
 
 import type { Category, Expense } from '../../models/expense';
 import { CATEGORIES, CATEGORY_LABELS } from '../../models/expense';
+import { todayIso } from '../../utils/date';
 
 @Component({
   selector: 'app-expense-form',
@@ -62,12 +63,4 @@ export class ExpenseFormComponent {
     this.title = '';
     this.amount = null;
   }
-}
-
-function todayIso(): string {
-  /*funkcia pre datum a cas */
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
 }

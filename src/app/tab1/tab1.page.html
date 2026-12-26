@@ -11,7 +11,37 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="ion-padding">
-    <p>Tu bude súhrn výdavkov za aktuálny mesiac.</p>
+  @if (!initialized()) {
+  <div class="loading">
+    <ion-spinner></ion-spinner>
   </div>
+  } @else {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Tento mesiac</ion-card-subtitle>
+      <ion-card-title class="month-total">{{ monthTotal() }} €</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>Počet výdavkov: {{ monthExpenses().length }}</ion-card-content>
+  </ion-card>
+
+  @if (byCategory().length > 0) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Podľa kategórií</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @for (summary of byCategory(); track summary.category) {
+      <div class="category-row">
+        <div class="category-head">
+          <span>{{ summary.label }}</span>
+          <span>{{ summary.total }} €</span>
+        </div>
+        <ion-progress-bar [value]="summary.share"></ion-progress-bar>
+      </div>
+      }
+    </ion-card-content>
+  </ion-card>
+  } @else {
+  <p class="empty-state">Tento mesiac zatiaľ nemáš žiadne výdavky.</p>
+  } }
 </ion-content>
